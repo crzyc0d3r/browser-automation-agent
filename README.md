@@ -1,10 +1,6 @@
-# Browser Automation Agent
+# Browser automation with agents
 
-A local, multi-agent workflow that turns a plain-English request into a real
-browser session and a clean answer: "find the top contributor on this GitHub
-repo," "what's Tesla's stock price," "play a game of 2048" -- point it at any
-site and it plans the task, drives a browser to complete it, and writes up
-the result.
+Give a browser agent a task in plain English, such as finding a repository’s top contributor. The workflow plans the steps, drives a browser and summarizes what it found.
 
 ## Why this exists
 
@@ -44,18 +40,7 @@ worse results at every step:
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    U["User query\n(natural language)"] --> F["BrowserAutomationFlow.start_flow"]
-    F --> PL["Planner Agent\n(Ollama gpt-oss)"]
-    PL -->|"AutomationPlan\n{website_url, task_description}"| AU["Browser Automation Agent\n(OpenAI gpt-4)"]
-    AU -->|"calls"| ST["Stagehand Browser Tool"]
-    ST -->|"drives a real\nPlaywright browser"| WEB["Target website"]
-    WEB --> ST
-    ST -->|"result text"| AU
-    AU --> SY["Response Synthesis Agent\n(Ollama gpt-oss)"]
-    SY --> OUT["Final answer"]
-```
+![Browser automation with agents workflow from User query to Final answer](docs/architecture.svg)
 
 ## Code map
 
